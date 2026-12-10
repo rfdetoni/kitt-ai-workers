@@ -237,14 +237,14 @@ stt = [
 [package.metadata]
 requires-dist = [
     { name = "faster-whisper", marker = "extra == 'stt'", specifier = ">=1.0" },
-    { name = "kitt-protocol", git = "https://github.com/rfdetoni/kitt-protocol.git?subdirectory=sdk%2Fpython&rev=2cb05bb03e54eb2dc5f81bf151edcbd207ff194e" },
+    { name = "kitt-protocol", git = "https://github.com/rfdetoni/kitt-protocol.git?subdirectory=sdk%2Fpython" },
 ]
 provides-extras = ["stt"]
 
 [[package]]
 name = "kitt-protocol"
 version = "0.14.4"
-source = { git = "https://github.com/rfdetoni/kitt-protocol.git?subdirectory=sdk%2Fpython&rev=2cb05bb03e54eb2dc5f81bf151edcbd207ff194e#2cb05bb03e54eb2dc5f81bf151edcbd207ff194e" }
+source = { git = "https://github.com/rfdetoni/kitt-protocol.git?subdirectory=sdk%2Fpython#2cb05bb03e54eb2dc5f81bf151edcbd207ff194e" }
 
 [[package]]
 name = "numpy"
