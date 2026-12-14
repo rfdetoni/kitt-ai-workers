@@ -1,5 +1,10 @@
 # Changelog — K.I.T.T. AI Workers
 
+## 0.1.90 — Agent CLI 1.0.2 module import alignment
+
+- Update Evals and Evolution imports to Agent CLI 1.0.2 `kitt.domain.*` and `kitt.adapters.providers.*` module paths.
+- Bump Workers, Evals, and Evolution packages to 0.1.90 and synchronize their uv locks. [Release notes](docs/RELEASE_0.1.90.md).
+
 ## 0.1.89 — Agent CLI 1.0.2 pins and locks
 
 - Pin Evals and Evolution to Agent CLI 1.0.2 at immutable main SHA `92b96b5af1649fec68ba5b16b09eaf2d82f18a15`.

@@ -9,7 +9,7 @@ from kitt.evolution.egress import EvolutionEgressClient
 from kitt.evolution.service import SkillEvolutionService
 from kitt.evolution.store import EvolutionStore
 from kitt.history.database import HistoryDatabase
-from kitt.llm.client import LLMClient
+from kitt.adapters.providers.client import LLMClient
 from kitt.router.router import TaskRouter
 from kitt.skills.skill_manager import SkillManager
 

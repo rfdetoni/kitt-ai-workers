@@ -1,5 +1,5 @@
 import unittest
-from kitt.router.models import ModelCapabilities
+from kitt.domain.routing import ModelCapabilities
 from kitt.evals.corpus import EvalRunner
 from kitt.benchmarks.context_benchmark import run_once
 from kitt.evals.retrieval import run_eval

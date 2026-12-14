@@ -5,9 +5,9 @@ import hashlib
 from pathlib import Path
 from urllib.parse import urlparse
 
-from kitt.llm.privacy import profile_processing_is_local
+from kitt.adapters.providers.privacy import profile_processing_is_local
 from kitt.security.egress import EgressPolicy
-from kitt.security.sensitive_data import SensitiveDataScanner
+from kitt.domain.sensitive_data import SensitiveDataScanner
 
 
 def _profile_local(profile) -> tuple[bool, str]:
