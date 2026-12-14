@@ -13,7 +13,7 @@ from pathlib import Path
 from kitt.context.query_plan import QueryPlanner
 from kitt.context.retrieval import HybridRetrievalPipeline
 from kitt.context.candidates import ContextCandidate
-from kitt.context_filter.prompt_budget import TokenCounter
+from kitt.domain.tokens import TokenCounter
 from kitt.index.repository import RepositoryIndex
 
 

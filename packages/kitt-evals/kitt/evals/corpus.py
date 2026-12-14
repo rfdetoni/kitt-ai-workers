@@ -8,7 +8,7 @@ from typing import List, Dict, Any, Tuple
 
 from kitt.router.features import TaskFeatureExtractor
 from kitt.router.policy import RoutingPolicy
-from kitt.router.models import ModelCapabilities
+from kitt.domain.routing import ModelCapabilities
 
 
 @dataclass(frozen=True)
