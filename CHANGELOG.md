@@ -1,5 +1,9 @@
 # Changelog — K.I.T.T. AI Workers
 
+## 0.1.94 — Agent CLI 2.0.1
+
+- Align Evals and Evolution pins and locks with Agent CLI 2.0.1 at `a467ecef52dbb858b9e61ca052c42d370ebe469a`.
+
 ## 0.1.93 — Agent CLI 2.0.0
 
 - Update Evals and Evolution pins and locks to Agent CLI 2.0.0 at `7cf9cf396247c2691f3e867eb841d77bf08347a2`.
