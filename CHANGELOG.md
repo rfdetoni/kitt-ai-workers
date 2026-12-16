@@ -1,5 +1,10 @@
 # Changelog — K.I.T.T. AI Workers
 
+## 0.1.92 — Agent CLI 1.1.1 pins and locks
+
+- Align Evals and Evolution with Agent CLI 1.1.1 at immutable main SHA `7645ea01b31233bc03d2a1c08475ef6c032bc194`.
+- Bump Workers, Evals and Evolution package versions and uv locks; preserve Protocol and external dependency pins. [Release notes](docs/RELEASE_0.1.92.md).
+
 ## 0.1.91 — Agent CLI 1.1.0 pins and locks
 
 - Pin Evals and Evolution to Agent CLI 1.1.0 at immutable main SHA `39e1653d2266d934331d263e5084be0efd671276`.
