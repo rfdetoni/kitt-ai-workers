@@ -1,5 +1,9 @@
 # Changelog — K.I.T.T. AI Workers
 
+## 0.1.93 — Agent CLI 2.0.0
+
+- Update Evals and Evolution pins and locks to Agent CLI 2.0.0 at `7cf9cf396247c2691f3e867eb841d77bf08347a2`.
+
 ## 0.1.92 — Agent CLI 1.1.1 pins and locks
 
 - Align Evals and Evolution with Agent CLI 1.1.1 at immutable main SHA `7645ea01b31233bc03d2a1c08475ef6c032bc194`.
@@ -35,6 +39,10 @@
 - No worker execution authority or Protocol pin changes. [Release notes](docs/RELEASE_0.1.87.md).
 
 # Changelog — K.I.T.T. AI Workers
+
+## 0.1.93 — Agent CLI 2.0.0
+
+- Update Evals and Evolution pins and locks to Agent CLI 2.0.0 at `7cf9cf396247c2691f3e867eb841d77bf08347a2`.
 
 ## 0.1.83 — Wine Staging Agent 0.88.13 pinned
 
