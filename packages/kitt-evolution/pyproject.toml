@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kitt-evolution"
-version = "0.1.94"
+version = "0.1.95"
 description = "Offline staged self-evolution engine for K.I.T.T. skills"
 requires-python = ">=3.14"
 license = {text = "MIT"}
 dependencies = [
-  "kitt-agent-cli @ git+https://github.com/rfdetoni/kitt-agent-cli.git@a467ecef52dbb858b9e61ca052c42d370ebe469a",
+  "kitt-agent-cli @ git+https://github.com/rfdetoni/kitt-agent-cli.git@1e58f937373b9c4799691902fddca9d9aef635d1",
 ]
 
 [tool.setuptools.packages.find]
