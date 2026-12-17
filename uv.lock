@@ -222,7 +222,7 @@ wheels = [
 
 [[package]]
 name = "kitt-ai-workers"
-version = "0.1.96"
+version = "0.1.97"
 source = { editable = "." }
 dependencies = [
     { name = "kitt-protocol" },
