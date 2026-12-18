@@ -1,3 +1,7 @@
+# 0.1.98
+
+- Align Evals and Evolution with Agent CLI 2.1.3 and the latest Protocol main.
+
 # Changelog — K.I.T.T. AI Workers
 
 ## 0.1.97 — Agent CLI 2.1.2

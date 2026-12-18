@@ -222,7 +222,7 @@ wheels = [
 
 [[package]]
 name = "kitt-ai-workers"
-version = "0.1.97"
+version = "0.1.98"
 source = { editable = "." }
 dependencies = [
     { name = "kitt-protocol" },
@@ -242,7 +242,7 @@ requires-dist = [
 [[package]]
 name = "kitt-protocol"
 version = "0.14.4"
-source = { git = "https://github.com/rfdetoni/kitt-protocol.git?subdirectory=sdk%2Fpython#2cb05bb03e54eb2dc5f81bf151edcbd207ff194e" }
+source = { git = "https://github.com/rfdetoni/kitt-protocol.git?subdirectory=sdk%2Fpython#fd5fa230a4f78b3fed7b62a95a73b179ae33aee4" }
 
 [[package]]
 name = "numpy"
