@@ -1,3 +1,7 @@
+# 0.1.101
+
+- Synchronize Workers, Evals and Evolution with Agent CLI 2.3.0 at `801e7faf48b78567cb794cf77412db18bc639249`.
+
 # 0.1.100
 
 - Synchronize Agent CLI 2.2.1 installer release at `df1d5d429cf4f58cd1802d61eefc001e6f30d7e6`.
