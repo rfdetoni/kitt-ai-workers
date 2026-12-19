@@ -1,3 +1,7 @@
+## 0.1.102 — Agent CLI 2.4.0 compatibility
+
+- Synchronize Agent CLI evaluation and evolution dependency pins.
+
 # 0.1.101
 
 - Synchronize Workers, Evals and Evolution with Agent CLI 2.3.0 at `801e7faf48b78567cb794cf77412db18bc639249`.
