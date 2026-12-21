@@ -1,3 +1,7 @@
+## 0.1.108 — Agent CLI 2.5.5 compatibility
+
+- Pin Evals and Evolution to Agent CLI 2.5.5.
+
 ## 0.1.107 — Agent CLI 2.5.4 compatibility
 
 - Synchronize Agent CLI evaluation and evolution dependency pins.
