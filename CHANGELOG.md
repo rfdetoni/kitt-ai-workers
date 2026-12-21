@@ -1,3 +1,7 @@
+## 0.1.111 — Agent CLI 2.6.0 compatibility
+
+- Pin Evals and Evolution to Agent CLI 2.6.0.
+
 ## 0.1.110 — Agent CLI 2.5.7 compatibility
 
 - Pin Evals and Evolution to Agent CLI 2.5.7.
