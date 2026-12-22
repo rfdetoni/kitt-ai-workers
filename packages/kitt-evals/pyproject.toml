@@ -9,7 +9,7 @@ description = "Evaluation and benchmark suite for K.I.T.T."
 requires-python = ">=3.14"
 license = {text = "MIT"}
 dependencies = [
-  "kitt-agent-cli @ git+https://github.com/rfdetoni/kitt-agent-cli.git@c50f6e1a8f39f09a0c7250f18b12e97bc6a7c2b1",
+  "kitt-agent-cli @ git+https://github.com/rfdetoni/kitt-agent-cli.git@645cb97662bfb31fb79dd1494c0ca3ed1969ea9a",
 ]
 
 [tool.setuptools.packages.find]
