@@ -1,3 +1,7 @@
+## 0.1.116 — Agent CLI 2.7.4 compatibility
+
+- Synchronize exact Agent CLI 2.7.4 revision and locked dependencies.
+
 ## 0.1.115 — Agent CLI 2.7.3 compatibility
 
 - Synchronize exact Agent CLI 2.7.3 revision and locked dependencies.
