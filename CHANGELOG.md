@@ -1,3 +1,9 @@
+## 0.1.119 — persistent local skill evolution
+
+- Automatically stage repeated opportunities from distinct historical tasks on configured local profiles with a durable daily budget; promotion remains explicit.
+- Restore exact promoted skill backups with atomic rollback and lineage integrity.
+- Keep Agent CLI 2.8.0 dependency pins and locks in sync.
+
 ## 0.1.118 — Agent CLI 2.7.6 compatibility
 
 - Sync the exact Agent CLI revision and three locks; no worker behavior changes.

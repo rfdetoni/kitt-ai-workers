@@ -46,8 +46,8 @@ def _summary(run) -> dict:
 
 def handle_evolve_command(args) -> int:
     action = args.evolve_action or "runs"
-    with_llms = action == "skill"
-    with_history = action == "opportunities" or (action == "skill" and getattr(args, "source", "") == "history")
+    with_llms = action in {"skill", "auto"}
+    with_history = action in {"opportunities", "auto"} or (action == "skill" and getattr(args, "source", "") == "history")
     service, history_db = _service(args.root, with_llms=with_llms, with_history=with_history)
     primary_error = None
     try:
@@ -61,6 +61,13 @@ def handle_evolve_command(args) -> int:
             if str(run.status) == "STAGED":
                 print(f"\nCandidate staged. Promote explicitly with:\n  kitt evolve promote {run.id}")
             return 0 if str(run.status) in {"STAGED", "REJECTED"} else 1
+        if action == "auto":
+            run = service.auto_stage()
+            print(json.dumps(_summary(run) if run else {"status": "NO_ELIGIBLE_OPPORTUNITY"}, ensure_ascii=False, indent=2))
+            return 0
+        if action == "rollback":
+            print(json.dumps(_summary(service.rollback(args.run_id)), ensure_ascii=False, indent=2))
+            return 0
         if action == "runs":
             rows = service.store.list_runs(limit=int(getattr(args, "limit", 30) or 30))
             if not rows:

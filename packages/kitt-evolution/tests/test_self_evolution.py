@@ -197,6 +197,57 @@ class EvolutionIntegrationTests(unittest.TestCase):
                 service.close()
             self.assertTrue(all(client.closed for client in clients))
 
+    def test_rollback_after_reopen_restores_exact_previous_skill(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            service, skills, store, _ = self._service(root)
+            run = service.evolve_skill("debugger", max_llm_calls=48)
+            promoted = service.promote(run.id)
+            service.close()
+            store = EvolutionStore(root, state_dir=root / "evolution-state")
+            reopened = SkillEvolutionService(root_dir=root, skill_manager=skills, history_db=None,
+                mutation_client=None, trial_client=None, judge_client=None, store=store)
+            try:
+                rolled = reopened.rollback(promoted.id)
+                self.assertEqual(rolled.status, EvolutionStatus.ROLLED_BACK)
+                self.assertEqual((skills.skill.path / "SKILL.md").read_text(), BASELINE)
+                self.assertEqual(store.get_run(promoted.id).status, EvolutionStatus.ROLLED_BACK)
+                with self.assertRaises(ValueError):
+                    reopened.rollback(promoted.id)
+            finally:
+                reopened.close()
+
+    def test_dataset_deduplicates_tasks_between_splits(self):
+        from kitt.evolution.datasets import _split
+        from kitt.evolution.models import EvalCase
+        cases = [EvalCase.create("Same task", "rubric A", "golden"),
+                 EvalCase.create(" same  TASK ", "rubric B", "golden"),
+                 EvalCase.create("Different", "rubric", "golden"),
+                 EvalCase.create("Third", "rubric", "golden")]
+        result = _split(cases)
+        self.assertEqual(len(result), 3)
+        self.assertEqual({c.split for c in result}, {"train", "val", "holdout"})
+
+    def test_auto_stage_is_local_only_and_has_durable_cooldown(self):
+        from unittest.mock import Mock, patch
+        from kitt.domain.entities import ModelProfile
+        with tempfile.TemporaryDirectory() as tmp:
+            service, _, _, clients = self._service(Path(tmp))
+            try:
+                with self.assertRaises(PermissionError):
+                    service.auto_stage()
+                for client in clients:
+                    client.profile = ModelProfile(backend="ollama", model="local")
+                service.opportunities = lambda: [{"skill": "debugger", "evidence_count": 3}]
+                service.evolve_skill = Mock(return_value="staged")
+                with patch("kitt.evolution.datasets.EvolutionDatasetBuilder.from_history", return_value=[1,2,3]):
+                    self.assertEqual(service.auto_stage(), "staged")
+                    self.assertIsNone(service.auto_stage())
+                service.evolve_skill.assert_called_once_with("debugger", source="history", generations=1,
+                                                            population=2, max_llm_calls=48)
+            finally:
+                service.close()
+
     def test_stale_baseline_blocks_promotion(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

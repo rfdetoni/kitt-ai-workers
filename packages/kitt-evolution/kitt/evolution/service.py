@@ -286,10 +286,79 @@ Return ONLY JSON:
                 raise
         return run
 
+    def rollback(self, run_id: str) -> EvolutionRun:
+        from kitt.security.private_state import secure_read_text
+
+        with self._promotion_lock():
+            run = self.store.get_run(run_id)
+            promotion = self.store.promotion(run_id)
+            if run is None or run.status != EvolutionStatus.PROMOTED or not promotion:
+                raise ValueError("only a current PROMOTED run can be rolled back")
+            skill = self._skill(run.skill_name)
+            path = skill.path / "SKILL.md"
+            current, mode = self._read_regular(path)
+            if skill_hash(current) != promotion["promoted_sha256"]:
+                raise RuntimeError("skill changed after promotion; refusing stale rollback")
+            backup = Path(promotion["backup_path"])
+            expected_dir = self.store.state_dir / "backups" / run.skill_name
+            if backup.parent != expected_dir or backup.parent.is_symlink():
+                raise PermissionError("invalid promotion backup path")
+            original = secure_read_text(backup, max_bytes=256 * 1024)
+            if skill_hash(original) != promotion["previous_sha256"]:
+                raise RuntimeError("promotion backup integrity mismatch")
+            self._atomic_replace(path, original, mode=mode)
+            run.status = EvolutionStatus.ROLLED_BACK
+            run.metrics = {**run.metrics, "rolled_back_at": time.time(),
+                           "restored_sha256": promotion["previous_sha256"]}
+            try:
+                self.store.finalize_rollback(run)
+            except Exception:
+                self._atomic_replace(path, current, mode=mode)
+                raise
+            return run
+
+    def auto_stage(self) -> EvolutionRun | None:
+        """Choose one recurrent opportunity; never automatically promote model-written text."""
+        from kitt.adapters.providers.privacy import profile_processing_is_local
+        from kitt.security.private_state import InterProcessFileLock, secure_read_json, secure_write_json
+
+        clients = (self.mutation_client, self.trial_client, self.judge_client)
+        if not all(client is not None and profile_processing_is_local(client.profile) for client in clients):
+            raise PermissionError("automatic history evolution requires explicitly configured local models")
+        with InterProcessFileLock(self.store.state_dir / "auto-stage.lock"):
+            now = time.time()
+            runs = self.store.list_runs(200)
+            # A durable per-workspace cooldown includes failed/interrupted runs
+            # and empty opportunity scans; a restart never spends it again.
+            attempts = self.store.state_dir / "auto-stage.json"
+            previous = secure_read_json(attempts, default={})
+            if (not isinstance(previous, dict) or
+                    now - float(previous.get("last_attempt", 0)) < 86400 or
+                    any(run.source == "history" and now - run.created_at < 86400 for run in runs)):
+                return None
+            secure_write_json(attempts, {"last_attempt": now})
+            for opportunity in self.opportunities():
+                if opportunity["evidence_count"] < 3:
+                    continue
+                skill = self._skill(opportunity["skill"])
+                baseline = skill_hash(skill.skill_md_content)
+                if any(run.skill_name == skill.name and run.baseline_sha256 == baseline
+                       and run.status in {EvolutionStatus.STAGED, EvolutionStatus.PROMOTED,
+                                          EvolutionStatus.REJECTED, EvolutionStatus.ROLLED_BACK}
+                       for run in runs):
+                    continue
+                try:
+                    EvolutionDatasetBuilder(history_db=self.history_db).from_history(
+                        skill_name=skill.name, description=skill.description)
+                except ValueError:
+                    continue
+                return self.evolve_skill(skill.name, source="history", generations=1, population=2, max_llm_calls=48)
+            return None
+
     def reject(self, run_id: str) -> EvolutionRun:
         run = self.store.get_run(run_id)
         if run is None: raise FileNotFoundError(f"evolution run not found: {run_id}")
-        if run.status == EvolutionStatus.PROMOTED: raise ValueError("promoted runs cannot be rejected")
+        if run.status in {EvolutionStatus.PROMOTED, EvolutionStatus.ROLLED_BACK}: raise ValueError("promoted or rolled-back runs cannot be rejected")
         run.status = EvolutionStatus.REJECTED
         run.completed_at = time.time()
         if run.best_candidate_id:

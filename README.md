@@ -112,9 +112,12 @@ From a composed K.I.T.T. installation, the Agent exposes workflows such as:
 kitt evolve runs
 kitt evolve skill <skill-name>
 kitt evolve promote <run-id>
+kitt evolve rollback <run-id>
+kitt evolve auto
+kitt evolve adaptive
 ```
 
-Evolution is intentionally **not** an automatic live-code replacement mechanism. Candidates are generated and evaluated first; promotion remains explicit.
+Evolution is intentionally **not** an automatic live-code replacement mechanism. Candidates are generated and evaluated first; free-form promotion remains explicit. The Agent automatically selects bounded packaged guidance from host-verified outcomes without additional model calls. Optional idle local-only skill staging is enabled with `KITT_EVOLUTION_AUTO_STAGE=1`; all state stays in the private workspace evolution directory across upgrades.
 
 ---
 

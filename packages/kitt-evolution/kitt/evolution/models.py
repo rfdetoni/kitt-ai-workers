@@ -16,6 +16,7 @@ class EvolutionStatus(StrEnum):
     EVALUATING = "EVALUATING"
     STAGED = "STAGED"
     PROMOTED = "PROMOTED"
+    ROLLED_BACK = "ROLLED_BACK"
     REJECTED = "REJECTED"
     FAILED = "FAILED"
 

@@ -149,3 +149,30 @@ class EvolutionStore:
             except Exception:
                 self._conn.execute("ROLLBACK")
                 raise
+
+
+    def promotion(self, run_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            row = self._conn.execute("SELECT * FROM evolution_promotions WHERE run_id=?", (run_id,)).fetchone()
+        return dict(row) if row else None
+
+    def finalize_rollback(self, run: EvolutionRun) -> None:
+        with self._lock:
+            self._conn.execute("BEGIN IMMEDIATE")
+            try:
+                self._conn.execute(
+                    "UPDATE evolution_runs SET status='ROLLED_BACK',metrics_json=? WHERE id=? AND status='PROMOTED'",
+                    (json.dumps(run.metrics, ensure_ascii=False, sort_keys=True), run.id),
+                )
+                if self._conn.execute("SELECT changes()").fetchone()[0] != 1:
+                    raise RuntimeError("promotion changed before rollback")
+                self._conn.execute(
+                    "UPDATE evolution_candidates SET status='ROLLED_BACK' WHERE id=? AND run_id=? AND status='PROMOTED'",
+                    (run.best_candidate_id, run.id),
+                )
+                if self._conn.execute("SELECT changes()").fetchone()[0] != 1:
+                    raise RuntimeError("promoted candidate changed before rollback")
+                self._conn.execute("COMMIT")
+            except Exception:
+                self._conn.execute("ROLLBACK")
+                raise

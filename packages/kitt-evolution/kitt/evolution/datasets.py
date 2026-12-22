@@ -31,8 +31,13 @@ def _terms(value: str) -> set[str]:
 
 def _split(cases: list[EvalCase]) -> list[EvalCase]:
     result: list[EvalCase] = []
+    seen_tasks = set()
     for case in cases:
-        bucket = int(hashlib.sha256(case.id.encode()).hexdigest()[:8], 16) % 10
+        task_key = " ".join(case.task.casefold().split())
+        if task_key in seen_tasks:
+            continue
+        seen_tasks.add(task_key)
+        bucket = int(hashlib.sha256(task_key.encode()).hexdigest()[:8], 16) % 10
         split = "holdout" if bucket >= 8 else ("val" if bucket >= 6 else "train")
         result.append(
             EvalCase(
@@ -45,22 +50,20 @@ def _split(cases: list[EvalCase]) -> list[EvalCase]:
             )
         )
 
+    if len(result) < 3:
+        raise ValueError("evaluation requires at least three distinct tasks")
     if len(result) >= 3:
         missing = [
             name
             for name in ("train", "val", "holdout")
             if name not in {item.split for item in result}
         ]
-        for index, name in enumerate(missing):
-            item = result[index % len(result)]
-            result[index % len(result)] = EvalCase(
-                id=item.id,
-                task=item.task,
-                rubric=item.rubric,
-                source=item.source,
-                split=name,
-                metadata=item.metadata,
-            )
+        for name in missing:
+            counts = {split: sum(x.split == split for x in result) for split in ("train", "val", "holdout")}
+            index = next(i for i, item in enumerate(result) if counts[item.split] > 1)
+            item = result[index]
+            result[index] = EvalCase(id=item.id, task=item.task, rubric=item.rubric, source=item.source,
+                                     split=name, metadata=item.metadata)
     return result
 
 
@@ -143,7 +146,7 @@ class EvolutionDatasetBuilder:
             failure_bonus = 0.25 if str(row["state"]).upper() == "FAILED" else 0.0
             explicit_bonus = 0.5 if skill_name.casefold() in task.casefold() else 0.0
             score = overlap + failure_bonus + explicit_bonus
-            if score > 0:
+            if overlap > 0 or explicit_bonus > 0:
                 ranked.append((score, row))
         ranked.sort(key=lambda item: item[0], reverse=True)
 
