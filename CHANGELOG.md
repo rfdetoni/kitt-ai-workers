@@ -1,3 +1,7 @@
+## 0.1.113 — Agent CLI 2.7.1 compatibility
+
+- Synchronize exact Agent CLI 2.7.1 revision and locked dependencies.
+
 ## 0.1.112 — Agent CLI 2.7.0 compatibility
 
 - Pin Evals and Evolution to Agent CLI 2.7.0, and share its immutable Protocol 0.14.4 revision with Workers.
