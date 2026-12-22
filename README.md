@@ -1,6 +1,6 @@
 # K.I.T.T. AI Workers
 
-Versão **0.1.83**. Documentação de instalação, arquitetura e operação. [Changelog](CHANGELOG.md) · [Notas atuais](docs/RELEASE_0.1.83.md).
+Documentação de instalação, arquitetura e operação. Veja a [versão atual no changelog](CHANGELOG.md).
 
 ## What’s included
 
@@ -61,7 +61,7 @@ Install local STT support only when required:
 python -m pip install -e '.[stt]'
 ```
 
-`kitt-evolution` is a separate Python 3.14+ package under `packages/kitt-evolution`; `kitt-evals` is also packaged separately. Version 0.1.42 follows `kitt-agent-cli` and `kitt-protocol` `main`; the current validated lock baseline is Agent CLI 0.83.12 and Protocol 0.9.0. Evolution and Evals remain separately packaged, evidence-driven companions rather than live runtime authorities. The root K.I.T.T. installer composes these packages with the Agent instead of vendoring them into `kitt-agent-cli`.
+`kitt-evolution` is a separate Python 3.14+ package under `packages/kitt-evolution`; `kitt-evals` is also packaged separately. Both companions pin a specific Agent CLI commit in their package metadata and lockfiles; see the [changelog](CHANGELOG.md) for version compatibility. Evolution and Evals remain separately packaged, evidence-driven companions rather than live runtime authorities. The root K.I.T.T. installer composes these packages with the Agent instead of vendoring them into `kitt-agent-cli`.
 
 ---
 

@@ -223,7 +223,7 @@ wheels = [
 
 [[package]]
 name = "kitt-ai-workers"
-version = "0.1.111"
+version = "0.1.112"
 source = { editable = "." }
 dependencies = [
     { name = "kitt-protocol" },
@@ -237,14 +237,14 @@ stt = [
 [package.metadata]
 requires-dist = [
     { name = "faster-whisper", marker = "extra == 'stt'", specifier = ">=1.0" },
-    { name = "kitt-protocol", git = "https://github.com/rfdetoni/kitt-protocol.git?subdirectory=sdk%2Fpython" },
+    { name = "kitt-protocol", git = "https://github.com/rfdetoni/kitt-protocol.git?subdirectory=sdk%2Fpython&rev=fd5fa230a4f78b3fed7b62a95a73b179ae33aee4" },
 ]
 provides-extras = ["stt"]
 
 [[package]]
 name = "kitt-protocol"
 version = "0.14.4"
-source = { git = "https://github.com/rfdetoni/kitt-protocol.git?subdirectory=sdk%2Fpython#fd5fa230a4f78b3fed7b62a95a73b179ae33aee4" }
+source = { git = "https://github.com/rfdetoni/kitt-protocol.git?subdirectory=sdk%2Fpython&rev=fd5fa230a4f78b3fed7b62a95a73b179ae33aee4#fd5fa230a4f78b3fed7b62a95a73b179ae33aee4" }
 
 [[package]]
 name = "numpy"

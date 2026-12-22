@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kitt-evals"
-version = "0.1.111"
+version = "0.1.112"
 description = "Evaluation and benchmark suite for K.I.T.T."
 requires-python = ">=3.14"
 license = {text = "MIT"}
 dependencies = [
-  "kitt-agent-cli @ git+https://github.com/rfdetoni/kitt-agent-cli.git@ee59a8350ed8997ffa8be5fe9a813f3d9f49bdde",
+  "kitt-agent-cli @ git+https://github.com/rfdetoni/kitt-agent-cli.git@2ee3fb38372a9362ea7620e1b67243391f652f5a",
 ]
 
 [tool.setuptools.packages.find]
