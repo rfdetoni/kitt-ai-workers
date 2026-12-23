@@ -1,3 +1,7 @@
+## 0.1.130 — synchronize Agent CLI 2.9.11
+
+- Pin bounded registry observations and compact actual version evidence.
+
 ## 0.1.129 — synchronize Agent CLI 2.9.10
 
 - Pin autonomous contract networking and masked tool failure correction.
