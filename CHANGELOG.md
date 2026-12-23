@@ -1,3 +1,7 @@
+## 0.1.121 — synchronize Agent CLI 2.9.1
+
+- Refresh exact Agent source and dependency locks for Workers, Evals and Evolution.
+
 ## 0.1.119 — persistent local skill evolution
 
 ## 0.1.120 — synchronize Agent CLI 2.9.0
