@@ -1,3 +1,7 @@
+## 0.1.128 — synchronize Agent CLI 2.9.9
+
+- Pin actual-context negotiation, metadata exclusion and small-context tool receipt recovery.
+
 ## 0.1.127 — synchronize Agent CLI 2.9.7
 
 - Pin the plan-only completion retry correction.
