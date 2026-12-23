@@ -1,3 +1,7 @@
+## 0.1.131 — synchronize Agent CLI 2.9.12
+
+- Pin focused project creation, original objective preservation and registry progress.
+
 ## 0.1.130 — synchronize Agent CLI 2.9.11
 
 - Pin bounded registry observations and compact actual version evidence.
