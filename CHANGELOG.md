@@ -1,5 +1,9 @@
 ## 0.1.119 — persistent local skill evolution
 
+## 0.1.120 — synchronize Agent CLI 2.9.0
+
+- Refresh exact Agent pins and dependency locks for Workers, Evals and Evolution.
+
 - Automatically stage repeated opportunities from distinct historical tasks on configured local profiles with a durable daily budget; promotion remains explicit.
 - Restore exact promoted skill backups with atomic rollback and lineage integrity.
 - Keep Agent CLI 2.8.0 dependency pins and locks in sync.
