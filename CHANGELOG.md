@@ -1,3 +1,7 @@
+## 0.1.126 — synchronize Agent CLI 2.9.6
+
+- Pin selective recovery, evidence-based harness evolution and isolated npm configuration.
+
 ## 0.1.125 — synchronize Agent CLI 2.9.5
 
 - Pin the autonomous workspace network and package installation release.
