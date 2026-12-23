@@ -1,3 +1,7 @@
+## 0.1.123 — synchronize Agent CLI 2.9.3
+
+- Pin portable regression-gate correction.
+
 ## 0.1.122 — synchronize Agent CLI 2.9.2
 
 - Pin the small-model stability and bounded repair release.
