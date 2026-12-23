@@ -1,3 +1,7 @@
+## 0.1.127 — synchronize Agent CLI 2.9.7
+
+- Pin the plan-only completion retry correction.
+
 ## 0.1.126 — synchronize Agent CLI 2.9.6
 
 - Pin selective recovery, evidence-based harness evolution and isolated npm configuration.
