@@ -1,3 +1,7 @@
+## 0.1.129 — synchronize Agent CLI 2.9.10
+
+- Pin autonomous contract networking and masked tool failure correction.
+
 ## 0.1.128 — synchronize Agent CLI 2.9.9
 
 - Pin actual-context negotiation, metadata exclusion and small-context tool receipt recovery.
