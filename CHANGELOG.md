@@ -1,3 +1,7 @@
+## 0.1.125 — synchronize Agent CLI 2.9.5
+
+- Pin the autonomous workspace network and package installation release.
+
 ## 0.1.124 — synchronize Agent CLI 2.9.4
 
 - Pin the shell status, environment and external-read reliability correction.
