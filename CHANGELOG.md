@@ -1,3 +1,7 @@
+## 0.1.122 — synchronize Agent CLI 2.9.2
+
+- Pin the small-model stability and bounded repair release.
+
 ## 0.1.121 — synchronize Agent CLI 2.9.1
 
 - Refresh exact Agent source and dependency locks for Workers, Evals and Evolution.
